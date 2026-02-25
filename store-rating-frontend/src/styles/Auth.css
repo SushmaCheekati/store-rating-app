@@ -1,16 +1,184 @@
-/* Auth */
-.auth-container {
+/* ============================================
+   SPLIT-PANEL AUTH LAYOUT
+   ============================================ */
+.auth-split-container {
     min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    background: #0a0d14;
+}
+
+/* Reverse layout for Register page (image on right) */
+.auth-split-reverse {
+    flex-direction: row-reverse;
+}
+
+/* ── Left (image) panel ── */
+.auth-image-panel {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+}
+
+.auth-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.auth-image-panel:hover .auth-bg-image {
+    transform: scale(1.04);
+}
+
+/* gradient overlay on top of the image */
+.auth-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg,
+            rgba(10, 13, 20, 0.55) 0%,
+            rgba(49, 46, 129, 0.65) 50%,
+            rgba(10, 13, 20, 0.80) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 48px 40px;
+    gap: 24px;
+}
+
+/* Brand block inside image */
+.auth-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-brand-icon {
+    font-size: 48px;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+.auth-brand-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    line-height: 1.15;
+}
+
+.auth-brand-subtitle {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 320px;
+    line-height: 1.5;
+}
+
+/* Feature badges row */
+.auth-image-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.img-badge {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* ── Right (form) panel ── */
+.auth-form-panel {
+    width: 480px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 32px 24px;
     background: #0a0d14;
-    position: relative;
-    overflow: hidden;
-    padding: 20px;
+    overflow-y: auto;
 }
 
-/* Password toggle wrapper */
+/* ── Auth card ── */
+.auth-card {
+    background: #161c2a;
+    border: 1px solid #252d3d;
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        transform: translateY(24px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ── Auth header ── */
+.auth-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.auth-logo {
+    font-size: 48px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.5));
+}
+
+.auth-header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 6px;
+}
+
+.auth-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ── Auth footer ── */
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+}
+
+.auth-footer p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ── Password field ── */
 .password-wrapper {
     position: relative;
     display: flex;
@@ -41,125 +209,33 @@
     color: #a5b4fc;
 }
 
+/* ── Responsive: stack on small screens ── */
+@media (max-width: 768px) {
 
-.auth-card {
-    background: #161c2a;
-    border: 1px solid #252d3d;
-    border-radius: 20px;
-    padding: 40px;
-    width: 100%;
-    max-width: 420px;
-    position: relative;
-    z-index: 2;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-    animation: fadeUp 0.4s ease;
-}
-
-@keyframes fadeUp {
-    from {
-        transform: translateY(24px);
-        opacity: 0;
+    .auth-split-container,
+    .auth-split-reverse {
+        flex-direction: column;
     }
 
-    to {
-        transform: translateY(0);
-        opacity: 1;
-    }
-}
-
-.auth-header {
-    text-align: center;
-    margin-bottom: 32px;
-}
-
-.auth-logo {
-    font-size: 48px;
-    margin-bottom: 12px;
-    filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.5));
-}
-
-.auth-header h1 {
-    font-size: 26px;
-    font-weight: 800;
-    color: #f1f5f9;
-    margin-bottom: 6px;
-}
-
-.auth-header p {
-    color: #64748b;
-    font-size: 14px;
-}
-
-.auth-footer {
-    text-align: center;
-    margin-top: 24px;
-}
-
-.auth-footer p {
-    color: #64748b;
-    font-size: 14px;
-}
-
-.auth-footer a {
-    color: #6366f1;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.auth-footer a:hover {
-    text-decoration: underline;
-}
-
-/* BG shapes */
-.auth-bg-shapes {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-}
-
-.shape {
-    position: absolute;
-    border-radius: 50%;
-    animation: float 6s ease-in-out infinite;
-}
-
-.shape-1 {
-    width: 400px;
-    height: 400px;
-    top: -150px;
-    left: -100px;
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.08), transparent 70%);
-    animation-delay: 0s;
-}
-
-.shape-2 {
-    width: 300px;
-    height: 300px;
-    bottom: -100px;
-    right: -100px;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.08), transparent 70%);
-    animation-delay: 2s;
-}
-
-.shape-3 {
-    width: 200px;
-    height: 200px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle, rgba(251, 191, 36, 0.04), transparent 70%);
-    animation-delay: 4s;
-}
-
-@keyframes float {
-
-    0%,
-    100% {
-        transform: translateY(0);
+    .auth-image-panel {
+        height: 240px;
+        flex: none;
     }
 
-    50% {
-        transform: translateY(-20px);
+    .auth-image-overlay {
+        padding: 24px 20px;
+    }
+
+    .auth-brand-title {
+        font-size: 22px;
+    }
+
+    .auth-form-panel {
+        width: 100%;
+        padding: 24px 16px;
+    }
+
+    .auth-card {
+        padding: 28px 20px;
     }
 }

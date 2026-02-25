@@ -17,10 +17,21 @@ export default function AdminDashboard() {
 
     return (
         <div className="page-container">
-            <div className="page-header">
-                <h1>Admin Dashboard</h1>
-                <p>Overview of the entire platform</p>
+            {/* Hero banner */}
+            <div className="admin-hero-banner">
+                <img
+                    src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=1400&auto=format&fit=crop&q=70"
+                    alt="Admin Dashboard"
+                    className="admin-hero-img"
+                />
+                <div className="admin-hero-overlay">
+                    <div className="admin-hero-text">
+                        <h1>🛡️ Admin Dashboard</h1>
+                        <p>Platform-wide overview at a glance</p>
+                    </div>
+                </div>
             </div>
+
             <div className="stats-grid">
                 <div className="stat-card stat-users">
                     <div className="stat-icon">👥</div>

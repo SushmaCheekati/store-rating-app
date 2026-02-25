@@ -1,4 +1,95 @@
-/* Owner dashboard specific */
+/* ============================================
+   OWNER CSS – Hero banner + stat cards + table
+   ============================================ */
+
+/* ── Owner Hero Banner ── */
+.owner-hero-banner {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+}
+
+.owner-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.owner-hero-banner:hover .owner-hero-img {
+    transform: scale(1.04);
+}
+
+.owner-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(150deg,
+            rgba(10, 13, 20, 0.72) 0%,
+            rgba(67, 56, 202, 0.55) 50%,
+            rgba(10, 13, 20, 0.45) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.owner-hero-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.owner-store-icon {
+    font-size: 44px;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+.owner-store-name {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.owner-store-tagline {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.owner-hero-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.owner-hero-stars {
+    color: #fbbf24;
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.owner-hero-avg {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* ── Stats ── */
 .owner-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));

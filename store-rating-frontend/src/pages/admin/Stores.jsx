@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import api from '../../api/api';
 import '../../styles/Admin.css';
+import { getStoreImage } from '../../utils/storeImage';
 
 function AddStoreModal({ onClose, onSuccess }) {
     const { register, handleSubmit, formState: { errors } } = useForm();
@@ -128,15 +129,23 @@ export default function AdminStores() {
 
     return (
         <div className="page-container">
-            <div className="page-header">
-                <div>
-                    <h1>Stores</h1>
-                    <p>Manage all registered stores</p>
+            {/* Hero banner */}
+            <div className="admin-hero-banner">
+                <img
+                    src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=1400&auto=format&fit=crop&q=70"
+                    alt="Stores Management"
+                    className="admin-hero-img"
+                />
+                <div className="admin-hero-overlay">
+                    <div className="admin-hero-text">
+                        <h1>🏪 Stores Management</h1>
+                        <p>View, search and manage all registered stores</p>
+                    </div>
+                    <button className="btn-primary hero-add-btn" onClick={() => setShowModal(true)}>+ Add Store</button>
                 </div>
-                <button className="btn-primary" onClick={() => setShowModal(true)}>+ Add Store</button>
             </div>
 
-            <div className="filters-bar">
+            <div className="filters-bar" style={{ marginTop: '20px' }}>
                 <input
                     className="search-input"
                     type="text"
@@ -151,6 +160,7 @@ export default function AdminStores() {
                     <table className="data-table">
                         <thead>
                             <tr>
+                                <th style={{ width: 60 }}></th>
                                 {SORTABLE_COLS.map(col => (
                                     <th key={col.key} onClick={() => handleSort(col.key)} className="sortable-th">
                                         {col.label} {sortKey === col.key ? (sortDir === 'asc' ? '↑' : '↓') : '↕'}
@@ -163,10 +173,18 @@ export default function AdminStores() {
                         </thead>
                         <tbody>
                             {stores.length === 0 ? (
-                                <tr><td colSpan={6} className="empty-row">No stores found</td></tr>
+                                <tr><td colSpan={7} className="empty-row">No stores found</td></tr>
                             ) : stores.map(s => (
                                 <tr key={s.id} className="table-row-hover">
-                                    <td>{s.name}</td>
+                                    <td>
+                                        <img
+                                            src={getStoreImage(s.name)}
+                                            alt={s.name}
+                                            className="store-table-thumb"
+                                            loading="lazy"
+                                        />
+                                    </td>
+                                    <td><strong>{s.name}</strong></td>
                                     <td>{s.email}</td>
                                     <td className="truncate-cell">{s.address}</td>
                                     <td>

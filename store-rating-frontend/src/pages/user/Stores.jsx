@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/api';
 import '../../styles/User.css';
+import { getStoreImage } from '../../utils/storeImage';
 
 function StarRating({ value, onChange, disabled }) {
     const [hovered, setHovered] = useState(0);
@@ -94,14 +95,20 @@ export default function UserStores() {
 
     return (
         <div className="page-container">
-            <div className="page-header">
-                <div>
-                    <h1>Browse Stores</h1>
-                    <p>Discover and rate stores near you</p>
+            {/* Page Hero Banner */}
+            <div className="stores-hero-banner">
+                <img
+                    src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400&auto=format&fit=crop&q=70"
+                    alt="Browse Stores"
+                    className="stores-hero-img"
+                />
+                <div className="stores-hero-overlay">
+                    <h1 className="stores-hero-title">🏪 Browse Stores</h1>
+                    <p className="stores-hero-sub">Discover and rate amazing stores near you</p>
                 </div>
             </div>
 
-            <div className="filters-bar">
+            <div className="filters-bar" style={{ marginTop: '20px' }}>
                 <input
                     className="search-input"
                     type="text"
@@ -130,34 +137,50 @@ export default function UserStores() {
                 <div className="stores-grid">
                     {sortedStores.map(store => (
                         <div key={store.id} className="store-card">
-                            <div className="store-card-header">
-                                <div className="store-initial">{store.name?.charAt(0)}</div>
-                                <div className="store-card-info">
-                                    <h3>{store.name}</h3>
-                                    <p className="store-email">{store.email}</p>
-                                </div>
-                            </div>
-                            <div className="store-address">📍 {store.address}</div>
-                            <div className="store-avg-rating">
-                                {renderAvgStars(store.overallRating || 0)}
-                                <span className="avg-label">
-                                    {store.overallRating ? `${store.overallRating.toFixed(1)} out of 5` : 'No ratings yet'}
-                                </span>
-                            </div>
-                            <div className="store-rating-section">
-                                <label className="rating-label">
-                                    {ratingMap[store.id] ? 'Your rating:' : 'Rate this store:'}
-                                </label>
-                                <StarRating
-                                    value={ratingMap[store.id]?.value || 0}
-                                    onChange={(v) => handleRate(store.id, v)}
-                                    disabled={submitting[store.id]}
+                            {/* Store photo thumbnail */}
+                            <div className="store-card-image-wrap">
+                                <img
+                                    src={getStoreImage(store.name)}
+                                    alt={store.name}
+                                    className="store-card-image"
+                                    loading="lazy"
                                 />
-                                {message[store.id] && (
-                                    <span className={`rating-msg ${message[store.id].startsWith('✓') ? 'msg-success' : 'msg-error'}`}>
-                                        {message[store.id]}
-                                    </span>
+                                <div className="store-card-img-overlay" />
+                                {ratingMap[store.id] && (
+                                    <div className="store-rated-badge">✓ Rated</div>
                                 )}
+                            </div>
+
+                            <div className="store-card-body">
+                                <div className="store-card-header">
+                                    <div className="store-initial">{store.name?.charAt(0)}</div>
+                                    <div className="store-card-info">
+                                        <h3>{store.name}</h3>
+                                        <p className="store-email">{store.email}</p>
+                                    </div>
+                                </div>
+                                <div className="store-address">📍 {store.address}</div>
+                                <div className="store-avg-rating">
+                                    {renderAvgStars(store.overallRating || 0)}
+                                    <span className="avg-label">
+                                        {store.overallRating ? `${store.overallRating.toFixed(1)} out of 5` : 'No ratings yet'}
+                                    </span>
+                                </div>
+                                <div className="store-rating-section">
+                                    <label className="rating-label">
+                                        {ratingMap[store.id] ? 'Your rating:' : 'Rate this store:'}
+                                    </label>
+                                    <StarRating
+                                        value={ratingMap[store.id]?.value || 0}
+                                        onChange={(v) => handleRate(store.id, v)}
+                                        disabled={submitting[store.id]}
+                                    />
+                                    {message[store.id] && (
+                                        <span className={`rating-msg ${message[store.id].startsWith('✓') ? 'msg-success' : 'msg-error'}`}>
+                                            {message[store.id]}
+                                        </span>
+                                    )}
+                                </div>
                             </div>
                         </div>
                     ))}

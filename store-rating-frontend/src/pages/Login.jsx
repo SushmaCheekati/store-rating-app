@@ -35,57 +35,76 @@ export default function Login() {
     };
 
     return (
-        <div className="auth-container">
-            <div className="auth-card">
-                <div className="auth-header">
-                    <div className="auth-logo">⭐</div>
-                    <h1>Welcome Back</h1>
-                    <p>Sign in to your StoreRate account</p>
-                </div>
-                <form onSubmit={handleSubmit(onSubmit)} className="auth-form">
-                    {error && <div className="alert alert-error">{error}</div>}
-                    <div className="form-group">
-                        <label>Email Address</label>
-                        <input
-                            type="email"
-                            id="login-email"
-                            placeholder="you@example.com"
-                            {...register('email', { required: 'Email is required' })}
-                        />
-                        {errors.email && <span className="field-error">{errors.email.message}</span>}
+        <div className="auth-split-container">
+            {/* Left panel – cute store image */}
+            <div className="auth-image-panel">
+                <img
+                    src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=900&auto=format&fit=crop&q=80"
+                    alt="Cute colorful storefronts"
+                    className="auth-bg-image"
+                />
+                <div className="auth-image-overlay">
+                    <div className="auth-brand">
+                        <span className="auth-brand-icon">🏪</span>
+                        <h2 className="auth-brand-title">StoreRate</h2>
+                        <p className="auth-brand-subtitle">Discover & rate the best stores around you</p>
                     </div>
-                    <div className="form-group">
-                        <label>Password</label>
-                        <div className="password-wrapper">
-                            <input
-                                type={showPassword ? 'text' : 'password'}
-                                id="login-password"
-                                placeholder="••••••••"
-                                {...register('password', { required: 'Password is required' })}
-                            />
-                            <button
-                                type="button"
-                                className="toggle-password"
-                                onClick={() => setShowPassword(v => !v)}
-                                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                            >
-                                {showPassword ? '🙈' : '👁'}
-                            </button>
-                        </div>
-                        {errors.password && <span className="field-error">{errors.password.message}</span>}
+                    <div className="auth-image-badges">
+                        <span className="img-badge">⭐ Trusted Reviews</span>
+                        <span className="img-badge">🗺️ Local Stores</span>
+                        <span className="img-badge">🎯 Smart Ratings</span>
                     </div>
-                    <button type="submit" className="btn-primary" disabled={loading}>
-                        {loading ? 'Signing in...' : 'Sign In'}
-                    </button>
-                </form>
-                <div className="auth-footer">
-                    <p>New user? <Link to="/register">Create an account</Link></p>
                 </div>
             </div>
-            <div className="auth-bg-shapes">
-                <div className="shape shape-1"></div>
-                <div className="shape shape-2"></div>
-                <div className="shape shape-3"></div>
+
+            {/* Right panel – form */}
+            <div className="auth-form-panel">
+                <div className="auth-card">
+                    <div className="auth-header">
+                        <div className="auth-logo">⭐</div>
+                        <h1>Welcome Back</h1>
+                        <p>Sign in to your StoreRate account</p>
+                    </div>
+                    <form onSubmit={handleSubmit(onSubmit)} className="auth-form">
+                        {error && <div className="alert alert-error">{error}</div>}
+                        <div className="form-group">
+                            <label>Email Address</label>
+                            <input
+                                type="email"
+                                id="login-email"
+                                placeholder="you@example.com"
+                                {...register('email', { required: 'Email is required' })}
+                            />
+                            {errors.email && <span className="field-error">{errors.email.message}</span>}
+                        </div>
+                        <div className="form-group">
+                            <label>Password</label>
+                            <div className="password-wrapper">
+                                <input
+                                    type={showPassword ? 'text' : 'password'}
+                                    id="login-password"
+                                    placeholder="••••••••"
+                                    {...register('password', { required: 'Password is required' })}
+                                />
+                                <button
+                                    type="button"
+                                    className="toggle-password"
+                                    onClick={() => setShowPassword(v => !v)}
+                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                >
+                                    {showPassword ? '🙈' : '👁'}
+                                </button>
+                            </div>
+                            {errors.password && <span className="field-error">{errors.password.message}</span>}
+                        </div>
+                        <button type="submit" className="btn-primary" disabled={loading}>
+                            {loading ? 'Signing in...' : 'Sign In →'}
+                        </button>
+                    </form>
+                    <div className="auth-footer">
+                        <p>New user? <Link to="/register">Create an account</Link></p>
+                    </div>
+                </div>
             </div>
         </div>
     );

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/api';
 import '../../styles/Owner.css';
+import { getStoreImage } from '../../utils/storeImage';
 
 function SortableTh({ label, sortKey, currentKey, currentDir, onSort }) {
     const active = currentKey === sortKey;
@@ -48,12 +49,24 @@ export default function OwnerDashboard() {
     if (loading) return <div className="spinner-container"><div className="spinner"></div></div>;
     if (error) return <div className="page-container"><div className="alert alert-error">{error}</div></div>;
 
+    // Keyword-based image that matches the store's actual type
+    const heroImg = getStoreImage(data?.storeName || '');
+
     return (
         <div className="page-container">
-            <div className="page-header">
-                <div>
-                    <h1>Owner Dashboard</h1>
-                    <p>{data?.storeName}</p>
+            {/* Store Hero Banner */}
+            <div className="owner-hero-banner">
+                <img src={heroImg} alt={data?.storeName} className="owner-hero-img" />
+                <div className="owner-hero-overlay">
+                    <div className="owner-hero-content">
+                        <div className="owner-store-icon">🏪</div>
+                        <h1 className="owner-store-name">{data?.storeName}</h1>
+                        <p className="owner-store-tagline">Your Store Dashboard</p>
+                        <div className="owner-hero-rating">
+                            <span className="owner-hero-stars">{renderStars(data?.avgRating || 0)}</span>
+                            <span className="owner-hero-avg">{data?.avgRating?.toFixed(1) || '0.0'} / 5</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
