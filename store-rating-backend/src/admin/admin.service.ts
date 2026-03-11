@@ -25,7 +25,80 @@ export class AdminService {
         const totalUsers = await this.userRepo.count();
         const totalStores = await this.storeRepo.count();
         const totalRatings = await this.ratingRepo.count();
-        return { totalUsers, totalStores, totalRatings };
+
+        // ── Role breakdown ──────────────────────────────────────────────
+        const roleCounts: { role_name: string; cnt: string }[] = await this.userRepo
+            .createQueryBuilder('user')
+            .leftJoin('user.role', 'role')
+            .select('role.name', 'role_name')
+            .addSelect('COUNT(user.id)', 'cnt')
+            .groupBy('role.name')
+            .getRawMany();
+
+        const usersByRole: Record<string, number> = {};
+        for (const r of roleCounts) {
+            usersByRole[r.role_name] = Number(r.cnt);
+        }
+
+        // ── Rating distribution (1★–5★) ─────────────────────────────────
+        const distRaw: { star: string; cnt: string }[] = await this.ratingRepo
+            .createQueryBuilder('rating')
+            .select('rating.value', 'star')
+            .addSelect('COUNT(rating.id)', 'cnt')
+            .groupBy('rating.value')
+            .orderBy('rating.value', 'ASC')
+            .getRawMany();
+
+        const ratingDistribution: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+        for (const d of distRaw) {
+            ratingDistribution[Number(d.star)] = Number(d.cnt);
+        }
+
+        // ── Platform average rating ─────────────────────────────────────
+        const avgRaw = await this.ratingRepo
+            .createQueryBuilder('rating')
+            .select('AVG(rating.value)', 'avg')
+            .getRawOne();
+        const avgPlatformRating = avgRaw?.avg != null
+            ? Math.round(Number(avgRaw.avg) * 10) / 10
+            : 0;
+
+        // ── Stores with no owner ────────────────────────────────────────
+        const storesWithNoOwner = await this.storeRepo
+            .createQueryBuilder('store')
+            .where('store.ownerId IS NULL')
+            .getCount();
+
+        // ── Top 5 stores by average rating ─────────────────────────────
+        const allStores = await this.storeRepo
+            .createQueryBuilder('store')
+            .leftJoinAndSelect('store.ratings', 'ratings')
+            .getMany();
+
+        const scoredStores = allStores
+            .filter(s => s.ratings && s.ratings.length > 0)
+            .map(s => ({
+                id: s.id,
+                name: s.name,
+                ratingCount: s.ratings.length,
+                avgRating:
+                    Math.round(
+                        (s.ratings.reduce((acc, r) => acc + r.value, 0) / s.ratings.length) * 10,
+                    ) / 10,
+            }))
+            .sort((a, b) => b.avgRating - a.avgRating || b.ratingCount - a.ratingCount)
+            .slice(0, 5);
+
+        return {
+            totalUsers,
+            totalStores,
+            totalRatings,
+            avgPlatformRating,
+            storesWithNoOwner,
+            usersByRole,
+            ratingDistribution,
+            topStores: scoredStores,
+        };
     }
 
     async getUsers(filter: FilterUsersDto) {
